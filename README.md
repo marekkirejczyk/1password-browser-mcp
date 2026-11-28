@@ -1,3 +1,5 @@
+![1password-browser-mcp: an MCP agent filling a sign-in form with a login from 1Password](docs/media/cover.svg)
+
 # 1password-browser-mcp
 
 **A browser MCP server that signs in with 1Password.** It drives your own Chrome or Brave profile
