@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { createRequire } from 'node:module';
+import net from 'node:net';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { loadConfig } from './config.js';
@@ -14,6 +15,11 @@ import { isLinux, isRoot, inContainer, hasDisplay, needsNoSandbox } from './plat
 
 const require = createRequire(import.meta.url);
 const { version } = require('../package.json') as { version: string };
+
+// Node gives each address 250 ms before trying the next one (happy eyeballs). Where IPv6 is
+// unreachable and the IPv4 handshake takes longer than that, every attempt times out and the
+// 1Password SDK reports "reqwest library: error sending request". Give each attempt 2 s.
+net.setDefaultAutoSelectFamilyAttemptTimeout(2000);
 
 const cfg = loadConfig();
 const log = new Logger(cfg.logFile);
